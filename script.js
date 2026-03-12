@@ -18,25 +18,27 @@ window.addEventListener('scroll', () => {
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.querySelector('.nav-links');
 
-hamburger.addEventListener('click', (e) => {
+hamburger.addEventListener('click', function (e) {
+  e.preventDefault();
   e.stopPropagation();
   navLinks.classList.toggle('open');
   hamburger.classList.toggle('active');
 });
 
-document.addEventListener('click', (e) => {
-  if (!navbar.contains(e.target)) {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('active');
-  }
-});
-
-// Close menu on link click
+// Close menu when a nav link is clicked
 document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
     hamburger.classList.remove('active');
   });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', function (e) {
+  if (!navbar.contains(e.target)) {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('active');
+  }
 });
 
 // ===========================
@@ -65,19 +67,15 @@ function highlightNavLink() {
 // FADE IN ON SCROLL
 // ===========================
 const fadeElements = document.querySelectorAll(
-  '.skill-card, .project-card, .contact-card, .about-container, .about-stats, .stat'
+  '.skill-card, .project-card, .contact-card, .about-container'
 );
 
-fadeElements.forEach(el => {
-  el.classList.add('fade-in');
-});
+fadeElements.forEach(el => el.classList.add('fade-in'));
 
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+  entries.forEach(entry => {
     if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, 100);
+      entry.target.classList.add('visible');
       observer.unobserve(entry.target);
     }
   });
@@ -88,20 +86,18 @@ fadeElements.forEach(el => observer.observe(el));
 // ===========================
 // STAGGERED CARD ANIMATION
 // ===========================
-const cardGroups = [
+[
   document.querySelectorAll('.skill-card'),
   document.querySelectorAll('.project-card'),
   document.querySelectorAll('.contact-card'),
-];
-
-cardGroups.forEach(cards => {
+].forEach(cards => {
   cards.forEach((card, i) => {
     card.style.transitionDelay = `${i * 0.1}s`;
   });
 });
 
 // ===========================
-// SMOOTH SCROLL FOR ANCHOR LINKS
+// SMOOTH SCROLL
 // ===========================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
@@ -114,38 +110,40 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // ===========================
-// TYPING EFFECT FOR HERO ROLE
+// TYPING EFFECT FOR HERO
 // ===========================
 const roles = ['Aspiring Software Engineer', 'Web Developer', 'Problem Solver', 'Tech Enthusiast'];
 let roleIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
-const roleEl = document.querySelector('.hero-role');
+const roleEl = document.querySelector('.hero-tagline');
 
-function typeRole() {
-  const current = roles[roleIndex];
+if (roleEl) {
+  const originalText = roleEl.textContent;
 
-  if (!isDeleting) {
-    roleEl.textContent = current.slice(0, charIndex + 1);
-    charIndex++;
-    if (charIndex === current.length) {
-      isDeleting = true;
-      setTimeout(typeRole, 1800);
-      return;
+  function typeRole() {
+    const current = roles[roleIndex];
+
+    if (!isDeleting) {
+      roleEl.textContent = current.slice(0, charIndex + 1);
+      charIndex++;
+      if (charIndex === current.length) {
+        isDeleting = true;
+        setTimeout(typeRole, 1800);
+        return;
+      }
+    } else {
+      roleEl.textContent = current.slice(0, charIndex - 1);
+      charIndex--;
+      if (charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
     }
-  } else {
-    roleEl.textContent = current.slice(0, charIndex - 1);
-    charIndex--;
-    if (charIndex === 0) {
-      isDeleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
+    setTimeout(typeRole, isDeleting ? 60 : 90);
   }
 
-  setTimeout(typeRole, isDeleting ? 60 : 90);
+  window.addEventListener('load', () => {
+    setTimeout(typeRole, 1200);
+  });
 }
-
-// Start typing effect after page load
-window.addEventListener('load', () => {
-  setTimeout(typeRole, 1200);
-});
