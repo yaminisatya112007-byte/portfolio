@@ -18,9 +18,17 @@ window.addEventListener('scroll', () => {
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.querySelector('.nav-links');
 
-hamburger.addEventListener('click', () => {
+hamburger.addEventListener('click', (e) => {
+  e.stopPropagation();
   navLinks.classList.toggle('open');
   hamburger.classList.toggle('active');
+});
+
+document.addEventListener('click', (e) => {
+  if (!navbar.contains(e.target)) {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('active');
+  }
 });
 
 // Close menu on link click
