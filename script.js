@@ -18,6 +18,9 @@ window.addEventListener('scroll', () => {
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.querySelector('.nav-links');
 
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
 hamburger.addEventListener('click', function (e) {
   e.preventDefault();
   e.stopPropagation();
@@ -25,15 +28,13 @@ hamburger.addEventListener('click', function (e) {
   hamburger.classList.toggle('active');
 });
 
-// Close menu when a nav link is clicked
-document.querySelectorAll('.nav-links a').forEach(link => {
+document.querySelectorAll('#navLinks a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
     hamburger.classList.remove('active');
   });
 });
 
-// Close menu when clicking outside
 document.addEventListener('click', function (e) {
   if (!navbar.contains(e.target)) {
     navLinks.classList.remove('open');
