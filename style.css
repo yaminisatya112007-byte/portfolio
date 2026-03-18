@@ -245,26 +245,6 @@ ul { list-style: none; }
   max-width: 500px;
   margin: 0 auto 3.5rem;
 }
-
-/* ===========================
-   ABOUT
-=========================== */
-.about-section { background: var(--white); }
-
-.about-container {
-  margin-top: 1rem;
-  max-width: 550px;
-}
-
-.about-text p {
-  color: var(--text-light);
-  margin-bottom: 0.8rem;
-  font-size: 0.92rem;
-  line-height: 1.7;
-}
-
-.about-text strong { color: var(--text); }
-
 /* ===========================
    SKILLS
 =========================== */
